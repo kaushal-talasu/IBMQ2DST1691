@@ -1,0 +1,65 @@
+{
+  "project": "IBM Case Study: E-Commerce Customer Churn Early Warning System",
+  "author": "T. Kaushal",
+  "models": {
+    "Logistic Regression": {
+      "Accuracy": 99.17,
+      "Precision": 95.83,
+      "Recall": 100.0,
+      "F1_Score": 97.87,
+      "ROC_AUC": 0.9997,
+      "Confusion_Matrix": [
+        [
+          192,
+          2
+        ],
+        [
+          0,
+          46
+        ]
+      ]
+    },
+    "Decision Tree": {
+      "Accuracy": 96.67,
+      "Precision": 95.24,
+      "Recall": 86.96,
+      "F1_Score": 90.91,
+      "ROC_AUC": 0.9505,
+      "Confusion_Matrix": [
+        [
+          192,
+          2
+        ],
+        [
+          6,
+          40
+        ]
+      ]
+    },
+    "Random Forest": {
+      "Accuracy": 98.75,
+      "Precision": 93.88,
+      "Recall": 100.0,
+      "F1_Score": 96.84,
+      "ROC_AUC": 0.9988,
+      "Confusion_Matrix": [
+        [
+          191,
+          3
+        ],
+        [
+          0,
+          46
+        ]
+      ]
+    }
+  },
+  "feature_importances": {
+    "CustomerActivityScore": 0.3631,
+    "DaysSinceLastLogin": 0.3261,
+    "UsageFrequency_PerMonth": 0.1724,
+    "MonthlySpending_USD": 0.0744,
+    "SupportTickets": 0.0498,
+    "AccountAge_Months": 0.0142
+  }
+}

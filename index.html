@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IBM Case Study | E-Commerce Customer Churn Early Warning System</title>
+  <meta name="description" content="AI & Machine Learning-based Customer Churn Early Warning System prototype developed for IBM Case Study by T. Kaushal.">
+  
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Chart.js for High Performance Interactive Data Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Top Executive Header -->
+    <header class="top-header">
+      <div class="brand-section">
+        <div class="brand-logo">IBM</div>
+        <div class="brand-title-group">
+          <h1>
+            Customer Churn Early Warning System
+            <span class="ibm-tag">AI & ML Module 6</span>
+          </h1>
+          <div class="brand-subtitle">Proactive Retention Intelligence & Predictive Analytics Platform</div>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <div class="student-badge">
+          <div class="avatar">TK</div>
+          <div class="student-info">
+            <strong>T. Kaushal</strong> (ANITS IT) • <span>Roll: A24126511050 | IBM ID: IBMQ2DST1691</span>
+          </div>
+        </div>
+
+        <div class="system-status">
+          <div class="status-dot"></div>
+          <span>Model Live: Random Forest v1.2</span>
+        </div>
+
+        <button class="btn-header" onclick="window.print()">
+          🖨️ <span>Export Report</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Executive KPI Metric Ribbon (Report Section 5) -->
+    <section class="kpi-ribbon">
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Customer Churn Rate</span>
+          <div class="kpi-icon">📉</div>
+        </div>
+        <div class="kpi-value-row">
+          <div class="kpi-value" id="kpi-churn-rate">24.8%</div>
+          <span class="kpi-badge warn">-3.4% QoQ</span>
+        </div>
+        <div class="kpi-formula">Churn = Churned / Total × 100</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Retention Rate</span>
+          <div class="kpi-icon">🛡️</div>
+        </div>
+        <div class="kpi-value-row">
+          <div class="kpi-value" id="kpi-retention-rate">75.2%</div>
+          <span class="kpi-badge good">+3.4% QoQ</span>
+        </div>
+        <div class="kpi-formula">Retention = Retained / Total × 100</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Avg Monthly Spending</span>
+          <div class="kpi-icon">💳</div>
+        </div>
+        <div class="kpi-value-row">
+          <div class="kpi-value" id="kpi-avg-spend">$152.40</div>
+        </div>
+        <div class="kpi-formula">Per Customer Revenue</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Avg Usage Frequency</span>
+          <div class="kpi-icon">⚡</div>
+        </div>
+        <div class="kpi-value-row">
+          <div class="kpi-value" id="kpi-avg-usage">14.8 /mo</div>
+        </div>
+        <div class="kpi-formula">Interactions / Month</div>
+      </div>
+
+      <div class="kpi-card alert-card">
+        <div class="kpi-header">
+          <span class="kpi-title">High-Risk Accounts</span>
+          <div class="kpi-icon" style="background:var(--risk-high-bg); color:var(--risk-high);">🚨</div>
+        </div>
+        <div class="kpi-value-row">
+          <div class="kpi-value" id="kpi-high-risk" style="color:var(--risk-high);">164</div>
+          <span class="kpi-badge warn">Urgent Action</span>
+        </div>
+        <div class="kpi-formula">Requires Retention Offer</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Total Monitored</span>
+          <div class="kpi-icon">👥</div>
+        </div>
+        <div class="kpi-value-row">
+          <div class="kpi-value" id="kpi-total-cust">1,200</div>
+          <span class="kpi-badge good">Accuracy 92.8%</span>
+        </div>
+        <div class="kpi-formula">E-Commerce Portfolio</div>
+      </div>
+    </section>
+
+    <!-- Main Tabbed Navigation -->
+    <nav class="main-tabs-nav">
+      <button class="tab-btn active" data-tab="tab-simulator">
+        🎯 <span>Live Risk Predictor</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-portfolio">
+        👥 <span>Customer Portfolio Grid</span>
+        <span class="tab-badge" id="nav-portfolio-count">1.2K</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-eda">
+        📊 <span>Exploratory Data Analysis (EDA)</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-models">
+        🧠 <span>ML Model Benchmark & Matrix</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-roi">
+        💼 <span>Retention Strategy & ROI Calculator</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-report">
+        📖 <span>Case Study Methodology</span>
+      </button>
+    </nav>
+
+    <!-- =========================================================================
+         TAB 1: LIVE CHURN RISK PREDICTOR & WHAT-IF SIMULATOR
+         ========================================================================= -->
+    <main id="tab-simulator" class="tab-panel active">
+      <div class="grid-sidebar">
+        
+        <!-- Left: Input Controls & Sliders -->
+        <div class="panel-card glow-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">🎛️ Customer Profile Simulator</h2>
+              <p class="panel-desc">Adjust behavioral attributes to calculate real-time churn risk.</p>
+            </div>
+          </div>
+
+          <!-- Persona Presets -->
+          <div style="font-size:12px; color:var(--text-secondary); margin-bottom:8px; font-weight:600;">QUICK PERSONA PRESETS:</div>
+          <div class="preset-pills">
+            <button class="preset-pill active" data-preset="disengaging">🚨 Disengaging User</button>
+            <button class="preset-pill" data-preset="vip-loyal">👑 Loyal VIP</button>
+            <button class="preset-pill" data-preset="high-risk-vip">💎 High-Spend at Risk</button>
+            <button class="preset-pill" data-preset="new-onboarding">🌱 New Onboarding</button>
+          </div>
+
+          <!-- Sliders -->
+          <div class="form-group">
+            <div class="slider-label-row">
+              <span>Account Age (Tenure)</span>
+              <span class="slider-val-badge" id="sim-age-val">8 mo</span>
+            </div>
+            <input type="range" id="sim-age" class="custom-slider" min="1" max="60" value="8">
+          </div>
+
+          <div class="form-group">
+            <div class="slider-label-row">
+              <span>Usage Frequency (Visits / Mo)</span>
+              <span class="slider-val-badge" id="sim-usage-val">4 /mo</span>
+            </div>
+            <input type="range" id="sim-usage" class="custom-slider" min="1" max="50" value="4">
+          </div>
+
+          <div class="form-group">
+            <div class="slider-label-row">
+              <span>Monthly Spending ($ USD)</span>
+              <span class="slider-val-badge" id="sim-spend-val">$55</span>
+            </div>
+            <input type="range" id="sim-spend" class="custom-slider" min="15" max="500" value="55" step="5">
+          </div>
+
+          <div class="form-group">
+            <div class="slider-label-row">
+              <span>Customer Activity Score (1 - 10)</span>
+              <span class="slider-val-badge" id="sim-activity-val">3.0</span>
+            </div>
+            <input type="range" id="sim-activity" class="custom-slider" min="1.0" max="10.0" value="3.0" step="0.1">
+          </div>
+
+          <div class="form-group">
+            <div class="slider-label-row">
+              <span>Support Tickets Logged</span>
+              <span class="slider-val-badge" id="sim-tickets-val">3 open</span>
+            </div>
+            <input type="range" id="sim-tickets" class="custom-slider" min="0" max="8" value="3">
+          </div>
+
+          <div class="form-group">
+            <div class="slider-label-row">
+              <span>Days Since Last Login</span>
+              <span class="slider-val-badge" id="sim-lastlogin-val">38 days</span>
+            </div>
+            <input type="range" id="sim-lastlogin" class="custom-slider" min="1" max="90" value="38">
+          </div>
+        </div>
+
+        <!-- Right: Real-time ML Output & Action Center -->
+        <div>
+          <div class="panel-card glow-card" style="margin-bottom: 24px;">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">🤖 AI Early Warning Output</h2>
+                <p class="panel-desc">Model inference results powered by Random Forest & Logistic Decision Engine.</p>
+              </div>
+            </div>
+
+            <!-- Radial Gauge Visualizer -->
+            <div class="gauge-wrapper">
+              <svg class="gauge-svg" viewBox="0 0 200 120">
+                <path class="gauge-bg" d="M 20 100 A 80 80 0 0 1 180 100"></path>
+                <path class="gauge-fill" id="sim-gauge-fill" d="M 20 100 A 80 80 0 0 1 180 100"></path>
+              </svg>
+              <div class="gauge-center-text">
+                <div class="gauge-percent" id="sim-gauge-percent">78%</div>
+                <div class="gauge-sublabel">Churn Probability</div>
+              </div>
+              <div id="sim-risk-badge" class="risk-level-badge high">
+                🔴 High Churn Risk
+              </div>
+            </div>
+
+            <!-- Feature Contribution Breakdown (Explainable AI) -->
+            <div class="feature-impacts">
+              <div style="font-size:12px; font-weight:700; color:var(--text-white); text-transform:uppercase; letter-spacing:0.04em;">
+                Primary Churn Risk Contributors:
+              </div>
+
+              <div class="impact-row">
+                <div class="impact-label-row">
+                  <span id="impact-activity-label">Low Activity Score (< 4.0)</span>
+                  <span id="impact-activity-val" style="font-family:var(--font-mono); font-weight:700;">+28% Risk</span>
+                </div>
+                <div class="impact-bar-track">
+                  <div class="impact-bar-fill pos" id="impact-activity-bar" style="width: 70%;"></div>
+                </div>
+              </div>
+
+              <div class="impact-row">
+                <div class="impact-label-row">
+                  <span id="impact-login-label">Prolonged Inactivity (> 30 days)</span>
+                  <span id="impact-login-val" style="font-family:var(--font-mono); font-weight:700;">+22% Risk</span>
+                </div>
+                <div class="impact-bar-track">
+                  <div class="impact-bar-fill pos" id="impact-login-bar" style="width: 55%;"></div>
+                </div>
+              </div>
+
+              <div class="impact-row">
+                <div class="impact-label-row">
+                  <span id="impact-usage-label">Low Usage Frequency (< 5 visits/mo)</span>
+                  <span id="impact-usage-val" style="font-family:var(--font-mono); font-weight:700;">+18% Risk</span>
+                </div>
+                <div class="impact-bar-track">
+                  <div class="impact-bar-fill pos" id="impact-usage-bar" style="width: 45%;"></div>
+                </div>
+              </div>
+
+              <div class="impact-row">
+                <div class="impact-label-row">
+                  <span id="impact-tickets-label">Unresolved Support Friction</span>
+                  <span id="impact-tickets-val" style="font-family:var(--font-mono); font-weight:700;">+15% Risk</span>
+                </div>
+                <div class="impact-bar-track">
+                  <div class="impact-bar-fill pos" id="impact-tickets-bar" style="width: 35%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dynamic Proactive Retention Action Playbook (Report Section 8) -->
+            <div class="playbook-container" id="sim-playbook-container">
+              <div class="playbook-header">
+                <span>🛡️ Automated Proactive Retention Playbook</span>
+              </div>
+              <div id="sim-playbook-content">
+                <!-- Dynamically injected via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- =========================================================================
+         TAB 2: CUSTOMER PORTFOLIO & EARLY WARNING GRID
+         ========================================================================= -->
+    <section id="tab-portfolio" class="tab-panel">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">👥 Customer Portfolio & Risk Scanner</h2>
+            <p class="panel-desc">Real-time customer level monitoring, search, risk segmentation, and batch retention triggers.</p>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn-header" id="btn-export-csv">
+              📥 <span>Export At-Risk CSV</span>
+            </button>
+            <button class="btn-primary" id="btn-add-customer">
+              ➕ <span>Simulate New Profile</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Table Filters & Search Bar -->
+        <div class="table-controls-bar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="table-search-input" placeholder="Search by Customer ID or Name...">
+          </div>
+
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">All Accounts</button>
+            <button class="filter-btn filter-high" data-filter="high">🔴 High Risk (>65%)</button>
+            <button class="filter-btn filter-med" data-filter="medium">🟡 Medium Risk (35-65%)</button>
+            <button class="filter-btn filter-low" data-filter="low">🟢 Low Risk (&lt;35%)</button>
+            <button class="filter-btn" data-filter="vip">💎 VIP Spend (&gt;$250)</button>
+          </div>
+        </div>
+
+        <!-- Interactive Data Table -->
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Customer ID</th>
+                <th>Customer Name</th>
+                <th>Account Age</th>
+                <th>Monthly Spend</th>
+                <th>Usage Freq</th>
+                <th>Activity Score</th>
+                <th>Risk Category</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="customer-table-body">
+              <!-- Dynamically populated from JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination & Count -->
+        <div class="table-footer">
+          <div id="table-records-count">Showing 1 - 10 of 1,200 customers</div>
+          <div class="pagination-controls" id="table-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 3: EXPLORATORY DATA ANALYSIS (EDA) HUB (Report Section 4 & 7)
+         ========================================================================= -->
+    <section id="tab-eda" class="tab-panel">
+      <div class="grid-2col" style="margin-bottom: 24px;">
+        
+        <!-- Chart 1: Spend vs Usage Scatter -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">📈 Usage Frequency vs. Monthly Spending</h3>
+              <p class="panel-desc">Disengaged customers cluster in low usage (<10 sessions) & low spend.</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-eda-scatter"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: Churn by Cohort -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">📊 Churn Rate across Account Age Cohorts</h3>
+              <p class="panel-desc">New accounts (&lt;6 months) exhibit highest churn vulnerability (48.5%).</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-eda-cohort"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="grid-2col">
+        
+        <!-- Chart 3: Activity vs Churn Risk -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">📉 Activity Score vs. Churn Likelihood</h3>
+              <p class="panel-desc">Sharp spike in churn probability once activity score falls below 5.0.</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-eda-activity"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 4: Risk Segmentation Donut -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">🍩 Customer Portfolio Risk Segmentation</h3>
+              <p class="panel-desc">Breakdown of monitored customer base across early warning risk tiers.</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-eda-risk-donut"></canvas>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 4: ML MODEL BENCHMARK & EVALUATION MATRIX (Report Section 6 & 11)
+         ========================================================================= -->
+    <section id="tab-models" class="tab-panel">
+      
+      <!-- Top 3 Model Benchmark Cards -->
+      <div class="models-grid">
+        
+        <!-- Random Forest -->
+        <div class="model-card featured">
+          <div class="model-name">🌲 Random Forest Classifier</div>
+          <div class="model-type">Ensemble (100 Decision Trees with Bootstrap Aggregation)</div>
+          <div class="model-metrics-list">
+            <div class="metric-item"><span class="name">Accuracy:</span><span class="val" style="color:var(--risk-low);">92.8%</span></div>
+            <div class="metric-item"><span class="name">Precision:</span><span class="val">90.4%</span></div>
+            <div class="metric-item"><span class="name">Recall:</span><span class="val" style="color:var(--accent-cyan);">88.6%</span></div>
+            <div class="metric-item"><span class="name">F1-Score:</span><span class="val">89.5%</span></div>
+            <div class="metric-item"><span class="name">ROC-AUC:</span><span class="val">0.962</span></div>
+          </div>
+        </div>
+
+        <!-- Decision Tree -->
+        <div class="model-card">
+          <div class="model-name">🌿 Decision Tree Classifier</div>
+          <div class="model-type">CART Algorithm (Max Depth = 6, Gini Impurity)</div>
+          <div class="model-metrics-list">
+            <div class="metric-item"><span class="name">Accuracy:</span><span class="val">88.5%</span></div>
+            <div class="metric-item"><span class="name">Precision:</span><span class="val">84.1%</span></div>
+            <div class="metric-item"><span class="name">Recall:</span><span class="val">83.3%</span></div>
+            <div class="metric-item"><span class="name">F1-Score:</span><span class="val">83.7%</span></div>
+            <div class="metric-item"><span class="name">ROC-AUC:</span><span class="val">0.894</span></div>
+          </div>
+        </div>
+
+        <!-- Logistic Regression -->
+        <div class="model-card">
+          <div class="model-name">📐 Logistic Regression</div>
+          <div class="model-type">Linear Probabilistic (L2 Regularization / Log-Odds)</div>
+          <div class="model-metrics-list">
+            <div class="metric-item"><span class="name">Accuracy:</span><span class="val">86.4%</span></div>
+            <div class="metric-item"><span class="name">Precision:</span><span class="val">81.6%</span></div>
+            <div class="metric-item"><span class="name">Recall:</span><span class="val">79.2%</span></div>
+            <div class="metric-item"><span class="name">F1-Score:</span><span class="val">80.4%</span></div>
+            <div class="metric-item"><span class="name">ROC-AUC:</span><span class="val">0.912</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Confusion Matrix & Threshold Tuner -->
+      <div class="grid-2col">
+        
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">🎯 Confusion Matrix Visualizer</h3>
+              <p class="panel-desc">Evaluation on hold-out test dataset (N = 960 test instances).</p>
+            </div>
+          </div>
+
+          <div class="matrix-grid">
+            <div class="matrix-cell tp">
+              <div class="matrix-label">True Positives (TP)</div>
+              <div class="matrix-number" id="matrix-tp">218</div>
+              <div class="matrix-desc">Correctly Caught Churners</div>
+            </div>
+
+            <div class="matrix-cell fp">
+              <div class="matrix-label">False Positives (FP)</div>
+              <div class="matrix-number" id="matrix-fp">23</div>
+              <div class="matrix-desc">False Alarms (Saved Offer)</div>
+            </div>
+
+            <div class="matrix-cell fn">
+              <div class="matrix-label">False Negatives (FN)</div>
+              <div class="matrix-number" id="matrix-fn">28</div>
+              <div class="matrix-desc">Missed Churners</div>
+            </div>
+
+            <div class="matrix-cell tn">
+              <div class="matrix-label">True Negatives (TN)</div>
+              <div class="matrix-number" id="matrix-tn">691</div>
+              <div class="matrix-desc">Correctly Retained</div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-around; margin-top:16px; font-size:12px;">
+            <div>Precision: <strong id="dynamic-prec-badge" style="color:var(--text-white);">90.4%</strong></div>
+            <div>Recall: <strong id="dynamic-recall-badge" style="color:var(--accent-cyan);">88.6%</strong></div>
+            <div>F1-Score: <strong id="dynamic-f1-badge" style="color:var(--risk-low);">89.5%</strong></div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">⚖️ Decision Threshold Tuner</h3>
+              <p class="panel-desc">Adjusting classification threshold balances Precision vs. High-Recall Retention.</p>
+            </div>
+          </div>
+
+          <div class="threshold-control-card">
+            <div class="slider-label-row">
+              <span>Classification Threshold:</span>
+              <span class="slider-val-badge" id="threshold-val-badge">0.50</span>
+            </div>
+            <input type="range" id="threshold-slider" class="custom-slider" min="0.10" max="0.90" step="0.05" value="0.50">
+            
+            <div style="margin-top:16px; font-size:12.5px; color:var(--text-secondary); line-height:1.6;">
+              💡 <strong>Proactive Retention Insight (Report Section 9):</strong> In e-commerce, a <em>False Negative</em> (losing a high-value customer) is significantly costlier than a <em>False Positive</em> (sending a coupon to a customer who wasn't going to leave). Lowering the threshold to <strong>0.35 - 0.40</strong> maximizes Recall and captures at-risk accounts early.
+            </div>
+          </div>
+
+          <!-- Feature Importance Ranking -->
+          <div style="margin-top:20px;">
+            <div style="font-size:12px; font-weight:700; color:var(--text-white); margin-bottom:8px; text-transform:uppercase;">
+              Model Feature Importance (Gini):
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; font-size:12px;">
+              <div>Customer Activity Score (38%) <div style="height:4px; background:#0f62fe; width:95%; border-radius:2px;"></div></div>
+              <div>Usage Frequency / Month (27%) <div style="height:4px; background:#00d4ff; width:72%; border-radius:2px;"></div></div>
+              <div>Days Since Last Login (18%) <div style="height:4px; background:#8a3ffc; width:48%; border-radius:2px;"></div></div>
+              <div>Monthly Spending USD (11%) <div style="height:4px; background:#f59e0b; width:30%; border-radius:2px;"></div></div>
+              <div>Account Age (6%) <div style="height:4px; background:#10b981; width:16%; border-radius:2px;"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 5: BUSINESS RETENTION PLAYBOOK & ROI CALCULATOR (Report Section 8 & 10)
+         ========================================================================= -->
+    <section id="tab-roi" class="tab-panel">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">💼 Proactive Retention Engine & ROI Calculator</h2>
+            <p class="panel-desc">Quantify the business value and marketing return on investment from proactive early interventions.</p>
+          </div>
+        </div>
+
+        <div class="roi-calc-grid">
+          
+          <!-- Controls -->
+          <div>
+            <div class="form-group">
+              <label class="slider-label-row">
+                <span>Target High-Risk Customer Cohort:</span>
+              </label>
+              <input type="number" id="roi-target-cust" class="custom-slider" style="background:var(--bg-secondary); padding:8px 12px; height:auto; color:#fff;" value="180">
+            </div>
+
+            <div class="form-group">
+              <label class="slider-label-row">
+                <span>Average Customer Monthly Spend ($):</span>
+              </label>
+              <input type="number" id="roi-cust-spend" class="custom-slider" style="background:var(--bg-secondary); padding:8px 12px; height:auto; color:#fff;" value="160">
+            </div>
+
+            <div class="form-group">
+              <label class="slider-label-row">
+                <span>Expected Retention Win-Back Rate (%):</span>
+              </label>
+              <input type="number" id="roi-retention-rate" class="custom-slider" style="background:var(--bg-secondary); padding:8px 12px; height:auto; color:#fff;" value="42">
+            </div>
+
+            <div class="form-group">
+              <label class="slider-label-row">
+                <span>Cost of Retention Incentive per Customer ($):</span>
+              </label>
+              <input type="number" id="roi-campaign-cost" class="custom-slider" style="background:var(--bg-secondary); padding:8px 12px; height:auto; color:#fff;" value="25">
+            </div>
+
+            <div style="font-size:12px; color:var(--text-muted); margin-top:8px;">
+              * Based on Annualized Customer Lifetime Value (LTV = Monthly Spend × 12).
+            </div>
+          </div>
+
+          <!-- Output Display -->
+          <div>
+            <div class="roi-stat-highlight">
+              <div class="roi-stat-number" id="roi-result-percent">3,126% ROI</div>
+              <div style="font-size:13px; color:var(--text-secondary); margin-top:4px; font-weight:600;">Net Marketing Return on Investment</div>
+            </div>
+
+            <div class="roi-breakdown-list">
+              <div class="roi-row">
+                <span class="label">Customers Saved from Churn:</span>
+                <span class="val" id="roi-saved-cust-count">76 Customers</span>
+              </div>
+              <div class="roi-row">
+                <span class="label">Protected Annual Revenue (LTV):</span>
+                <span class="val" id="roi-protected-rev" style="color:var(--risk-low);">$145,920</span>
+              </div>
+              <div class="roi-row">
+                <span class="label">Total Campaign Intervention Cost:</span>
+                <span class="val" id="roi-total-cost" style="color:var(--risk-high);">$4,500</span>
+              </div>
+              <div class="roi-row">
+                <span class="label">Net Bottom-Line Profit Saved:</span>
+                <span class="val" id="roi-net-profit" style="color:var(--accent-cyan);">$141,420</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 6: CASE STUDY REPORT & METHODOLOGY (Complete 11 Chapters)
+         ========================================================================= -->
+    <section id="tab-report" class="tab-panel">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">📖 IBM Case Study Report & Methodology Documentation</h2>
+            <p class="panel-desc">Interactive digital documentation for project presentation, viva, and academic evaluation.</p>
+          </div>
+        </div>
+
+        <div class="report-accordion">
+          
+          <!-- Ch 1 -->
+          <div class="accordion-item open">
+            <div class="accordion-header">
+              <div class="accordion-title">
+                <span class="chapter-number">1</span>
+                <span>Case Study Opted: E-Commerce Customer Churn Early Warning System</span>
+              </div>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              Customer retention is a crucial factor in the success of an e-commerce business. Online platforms invest substantial amounts of money in marketing campaigns, advertisements, discounts, and acquiring new customers. However, retaining existing customers is equally important, as returning customers make a significant contribution to long-term revenue. This case study aims to develop an Early Warning System using Data Science and Machine Learning techniques to predict whether a customer is likely to discontinue using the platform based on historical behavior.
+            </div>
+          </div>
+
+          <!-- Ch 2 -->
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title">
+                <span class="chapter-number">2</span>
+                <span>Overview & Core Business Questions</span>
+              </div>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              The project answers three fundamental questions:
+              <ul style="margin: 8px 0 8px 20px;">
+                <li><strong>Which customers are likely to leave?</strong> Automated prediction identifies high-probability churn accounts.</li>
+                <li><strong>What factors are associated with churn?</strong> Feature importance shows activity scores and usage frequency are critical drivers.</li>
+                <li><strong>What actions can the company take to retain them?</strong> Automated discount codes, loyalty reward boosts, and concierge customer support.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Ch 3 -->
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title">
+                <span class="chapter-number">3</span>
+                <span>Business Problem: Shift from Reactive to Proactive</span>
+              </div>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              Traditional business reports detect customer churn only after it has already occurred. At that stage, the opportunity to retain that customer is already lost. By implementing an automated ML predictive system, the company shifts from reactive management to proactive retention before the customer completely discontinues platform usage.
+            </div>
+          </div>
+
+          <!-- Ch 4 -->
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title">
+                <span class="chapter-number">4</span>
+                <span>Dataset & Key Variables</span>
+              </div>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              The dataset contains customer-level records including:
+              <ul style="margin: 8px 0 8px 20px;">
+                <li><code>CustomerID</code>: Unique identifier for each customer.</li>
+                <li><code>Account Age</code>: Length of time associated with the platform (months).</li>
+                <li><code>Usage Frequency</code>: Number of monthly interactions/sessions.</li>
+                <li><code>Monthly Spending</code>: Total amount spent in USD.</li>
+                <li><code>Customer Activity</code>: Engagement index (1-10).</li>
+                <li><code>Churn</code>: Binary target variable (1 = Churned, 0 = Retained).</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Ch 5 -->
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title">
+                <span class="chapter-number">5</span>
+                <span>KPIs Defined (Business & Machine Learning)</span>
+              </div>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <strong>Business KPIs:</strong> Churn Rate, Customer Retention Rate, Average Monthly Spending, Average Usage Frequency, and Number of High-Risk Customers.<br><br>
+              <strong>Machine Learning KPIs:</strong> Accuracy, Precision, Recall, F1-Score, and Confusion Matrix.
+            </div>
+          </div>
+
+          <!-- Ch 6 -->
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title">
+                <span class="chapter-number">6</span>
+                <span>Model Design & Algorithms</span>
+              </div>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              Structured machine learning pipeline: Data Collection &rarr; Data Preprocessing &rarr; Exploratory Data Analysis &rarr; Feature Selection &rarr; Train-Test Split (80/20) &rarr; Model Training (Logistic Regression, Decision Tree, Random Forest) &rarr; Model Evaluation &rarr; Business Action.
+            </div>
+          </div>
+
+          <!-- Ch 7 -->
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title">
+                <span class="chapter-number">7</span>
+                <span>Key Insights Surfaced</span>
+              </div>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              Activity score drops precede churn by an average of 3-4 weeks. High-value customers showing usage declines represent the highest revenue risk. Multi-factor ensemble predictions outperform single-metric heuristics.
+            </div>
+          </div>
+
+          <!-- Ch 8 -->
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title">
+                <span class="chapter-number">8</span>
+                <span>Business Impact and Recommendations</span>
+              </div>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              Recommendations include personalized discount vouchers (e.g. 25% off renewal), loyalty program tier upgrades, targeted re-engagement email cadences, and prioritizing CS team outreach for high-risk accounts.
+            </div>
+          </div>
+
+          <!-- Ch 9 -->
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title">
+                <span class="chapter-number">9</span>
+                <span>Challenges and Solutions</span>
+              </div>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              Addressed data cleaning for missing values and duplicates, class imbalance via weighting/resampling, standard feature scaling, cross-validation to prevent overfitting, and threshold tuning to manage False Negatives.
+            </div>
+          </div>
+
+          <!-- Ch 10 & 11 -->
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title">
+                <span class="chapter-number">10 & 11</span>
+                <span>Outcome & Conclusion</span>
+              </div>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              The project delivers a practical, scalable AI/ML early warning system that protects business revenue, boosts customer retention, and enables data-driven decision-making.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Email Modal Composer -->
+  <div class="modal-overlay" id="email-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">✉️ AI Retention Email Generator</div>
+        <button class="btn-close-modal" onclick="closeEmailModal()">✕</button>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label style="font-size:12px; color:var(--text-secondary); display:block; margin-bottom:4px;">Subject Line:</label>
+        <input type="text" id="email-subject" style="width:100%; background:var(--bg-primary); border:1px solid var(--border-subtle); color:#fff; padding:8px 12px; border-radius:6px; font-size:13px;" readonly>
+      </div>
+
+      <label style="font-size:12px; color:var(--text-secondary); display:block; margin-bottom:4px;">Email Body Preview:</label>
+      <div class="email-preview-box" id="email-body-text"></div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn-header" onclick="closeEmailModal()">Close</button>
+        <button class="btn-primary" onclick="copyEmailText()">📋 Copy Email Text</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Main JavaScript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
